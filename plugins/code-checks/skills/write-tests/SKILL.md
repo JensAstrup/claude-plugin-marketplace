@@ -72,7 +72,11 @@ For each modified file:
 For each test file that needs to be created or updated:
 - Launch a specialized subagent (Task tool) if an appropriate test agent is available, otherwise use a general-purpose agent
 - Use the instructions from `references/subagent-template.md` for each subagent
-- Provide the subagent with the source file changes, test file location, test framework, and test command
+- Include the matching sample test file in the subagent prompt:
+  - TypeScript or JavaScript: `references/typescript-test-example.ts`
+  - Python: `references/python-test-example.py`
+  - Other languages: omit a sample and tell the subagent to use the closest sample as a grouping guide
+- Provide the subagent with the source file changes, test file location, test framework, test command, and sample test file
 
 **IMPORTANT**: Launch all subagents in parallel by making multiple Task tool calls in a single message. Do not wait for one to complete before launching the next.
 
@@ -132,6 +136,7 @@ Key changes covered:
 - Each test should verify one specific behavior
 - Use descriptive assertion messages
 - Follow the existing test patterns in the codebase
+- Group tests by function, and nest class tests by method, covering every branch of logic in each grouping
 
 ### Subagent Instructions
 
@@ -139,6 +144,12 @@ All detailed instructions for subagents are in `references/subagent-template.md`
 - How to create comprehensive tests
 - Running tests and fixing failures iteratively (up to 5 attempts)
 - Reporting results back to the main agent
+
+### Additional resources
+
+- For the subagent prompt, see [references/subagent-template.md](references/subagent-template.md)
+- For TypeScript and JavaScript test structure, see [references/typescript-test-example.ts](references/typescript-test-example.ts)
+- For Python test structure, see [references/python-test-example.py](references/python-test-example.py)
 
 ## Error Handling
 
