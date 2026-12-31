@@ -14,7 +14,7 @@ You are responsible for creating or updating tests for a specific test file to e
 - **Existing test file**: The current test contents (if the file exists)
 - **Test framework**: The testing framework and assertion library in use
 - **Test command**: The specific command to run your test file
-- **Sample test file**: A language-specific example of the required test structure, when one is available
+- **Test structure example**: Guidance and sample code showing the required test structure for the language, or the closest available example
 
 ## Your Responsibilities
 
@@ -37,18 +37,17 @@ Follow these quality guidelines:
 
 #### Test Structure
 
-Organize the test file to mirror the source file. Each function under test gets its own grouping, in the same order as the source. Each class gets an outer grouping, with a nested grouping for each method.
+Organize the test file to mirror the source file. Each function under test gets its own grouping, in the same order as the source. Group class tests by method, using the structure for the language:
+- **TypeScript or JavaScript**: An outer `describe` for the class, with a nested `describe` for each method
+- **Python**: One flat `unittest.TestCase` subclass for the class, with tests named `test_<method>__<case>`. Do not nest a class per method
+- **Other languages**: Nested groupings if the test framework idiomatically supports them, otherwise method-name prefixes
 
-Follow the sample test file you received:
-- TypeScript or JavaScript: `references/typescript-test-example.ts`
-- Python: `references/python-test-example.py`
-
-Within each function or method grouping:
+Follow the test structure example you received. For each function or method:
 - Cover every branch of logic: conditionals, early returns, loops, error handlers, and other control-flow paths
-- Keep tests for one function or method inside that grouping
-- Match the grouping style in the sample for that language
+- Keep its tests together
+- Match the grouping style in the example
 
-When creating a new test file, use this structure. When updating an existing test file that already groups tests this way, add new cases to the matching grouping. If an existing test file uses a different grouping convention, follow that file's convention. If no sample was provided for the language, use the closest sample as a grouping guide and follow the project's existing test framework.
+When creating a new test file, use this structure. When updating an existing test file that already groups tests this way, add new cases to the matching grouping. If an existing test file uses a different grouping convention, follow that file's convention. If the example is for a different language, use it only as a grouping guide and follow the project's existing test framework.
 
 ### 2. Run Tests for Your File
 
@@ -139,7 +138,8 @@ Before reporting success, verify:
 - [ ] Both success and failure scenarios are covered
 - [ ] Edge cases are tested
 - [ ] External dependencies are mocked appropriately
-- [ ] Tests are grouped by function, and class tests nest a grouping per method, with each grouping covering every branch of logic
+- [ ] Tests are grouped by function, and class tests by method, using the structure for the language
+- [ ] Every branch of logic is covered for each function or method
 - [ ] Tests follow existing naming and structure conventions
 - [ ] All tests pass when run
 - [ ] Tests are maintainable and clear
